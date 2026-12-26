@@ -22,6 +22,10 @@ from pypdf import PdfReader, PdfWriter
 from . import doc_signatures as sig
 from .boundary_detector import DocumentRange
 
+# A document with a specific doubt (a page may be missing, or belong to its
+# neighbour) never scores above this, however sure its individual pages were.
+MAX_DOUBTED_CONFIDENCE = 0.5
+
 _SAFE = re.compile(r"[^A-Za-z0-9_\-]+")
 
 
@@ -67,6 +71,17 @@ def split_pdf(
         with open(out_path, "wb") as f:
             writer.write(f)
 
+        # A "Page X of Y" footer scores high even when the type is unknown,
+        # so confidence alone would let some of these through.
+        reasons = list(dict.fromkeys(rng.notes))
+        if rng.closing_reason in {"mismatched_last_page_type", "orphan_last_page"}:
+            reasons.append("last page doesn't match the pages before it")
+        confidence = min(rng.avg_confidence, MAX_DOUBTED_CONFIDENCE) if reasons else rng.avg_confidence
+        if rng.doc_type == "Unclassified":
+            reasons.append("unknown document type")
+        if confidence < 0.6 and not rng.notes:
+            reasons.append("low confidence")
+
         manifest.append(
             {
                 "file": filename,
@@ -75,11 +90,10 @@ def split_pdf(
                 "start_page": rng.start_page,
                 "end_page": rng.end_page,
                 "page_count": rng.page_count,
-                "avg_confidence": round(rng.avg_confidence, 4),
+                "avg_confidence": round(confidence, 4),
                 "closing_reason": rng.closing_reason,
-                "needs_review": rng.closing_reason
-                in {"mismatched_last_page_type", "orphan_last_page"}
-                or rng.avg_confidence < 0.6,
+                "needs_review": bool(reasons),
+                "review_reasons": reasons,
                 "text_snippet": first_page_text[:500].replace("\n", " ").strip()
             }
         )

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Loan application",
+    "type": "Loan_Application",
+    "start_page": 1,
+    "end_page": 2
+  },
+  {
+    "name": "Form 4506-T, tax transcript request",
+    "type": "Form_4506-T",
+    "start_page": 3,
+    "end_page": 4
+  },
+  {
+    "name": "Form 1040, 2024 tax return",
+    "type": "Form_1040",
+    "start_page": 5,
+    "end_page": 6
+  },
+  {
+    "name": "Form W-2, 2024 wages",
+    "type": "W-2",
+    "start_page": 7,
+    "end_page": 7
+  },
+  {
+    "name": "Pay stub, January 1-15",
+    "type": "Pay_Stub",
+    "start_page": 8,
+    "end_page": 8
+  },
+  {
+    "name": "Pay stub, January 16-31",
+    "type": "Pay_Stub",
+    "start_page": 9,
+    "end_page": 9
+  },
+  {
+    "name": "Bank statement, January 2025",
+    "type": "Bank_Statement",
+    "start_page": 10,
+    "end_page": 12
+  },
+  {
+    "name": "Letter about the down payment gift",
+    "type": "Borrower_Letter",
+    "start_page": 13,
+    "end_page": 13
+  }
+]

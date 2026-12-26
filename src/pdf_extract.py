@@ -16,7 +16,11 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 
+import numpy as np
 import pdfplumber
+from PIL import ImageFilter
+
+from .doc_signatures import PAGE_OF_PATTERN
 
 logger = logging.getLogger(__name__)
 
@@ -24,12 +28,19 @@ logger = logging.getLogger(__name__)
 # "no usable text layer" and routed to OCR.
 MIN_TEXT_CHARS = 20
 
+# A page counts as blank only if less than this share of it is darker than the
+# paper. One short line of text covers about 0.0012, so even a lone signature
+# that OCR couldn't read is NOT blank. A "Page X of Y" stamp covers about 0.0008.
+MAX_BLANK_INK = 0.0002
+MAX_STAMPED_BLANK_INK = 0.0012
+
 
 @dataclass
 class PageText:
     page_number: int  # 1-indexed
     text: str
     source: str  # "text_layer" or "ocr"
+    is_blank: bool = False
 
 
 def _ocr_page(page) -> str:
@@ -42,6 +53,18 @@ def _ocr_page(page) -> str:
     except Exception as exc:  # pragma: no cover - environment dependent
         logger.warning("OCR fallback failed on page %s: %s", page.page_number, exc)
         return ""
+
+
+def _looks_blank(page, max_ink: float) -> bool:
+    """True if the rendered page has next to nothing on it."""
+    try:
+        image = page.to_image(resolution=72).original.convert("L")
+        # Blur away scanner grain; pen and print strokes survive it.
+        image = np.asarray(image.filter(ImageFilter.GaussianBlur(1.5)), dtype=float)
+    except Exception as exc:  # pragma: no cover - environment dependent
+        logger.warning("Could not render page %s: %s", page.page_number, exc)
+        return False
+    return float((image < np.median(image) - 18).mean()) < max_ink
 
 
 def extract_pages(pdf_path: str, use_ocr_fallback: bool = True) -> list[PageText]:
@@ -66,5 +89,9 @@ def extract_pages(pdf_path: str, use_ocr_fallback: bool = True) -> list[PageText
                 ocr_text = _ocr_page(page)
                 if len(ocr_text.strip()) > len(text.strip()):
                     text, source = ocr_text, "ocr"
-            pages.append(PageText(page_number=i, text=text, source=source))
+            # Ignore a page stamp: a blank sheet is still blank with one on it.
+            words, stamped = PAGE_OF_PATTERN.subn("", text)
+            is_blank = sum(c.isalnum() for c in words) < 3 and _looks_blank(
+                page, MAX_STAMPED_BLANK_INK if stamped else MAX_BLANK_INK)
+            pages.append(PageText(page_number=i, text=text, source=source, is_blank=is_blank))
     return pages

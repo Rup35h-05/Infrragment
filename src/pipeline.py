@@ -140,7 +140,8 @@ def run_pipeline(
     ----------
     pdf_path: input PDF (a whole document package).
     output_dir: directory to write split PDFs + manifest.json into.
-    classifier: an object with .classify(list[str]) -> list[PagePrediction].
+    classifier: an object with .classify(page_texts, blank_pages)
+        -> list[PagePrediction].
         Defaults to HeuristicClassifier() (no training data required).
     extract_tables: if True, also writes a stitched CSV per document
         instance whose doc_type is in table_extractor.TABULAR_DOC_TYPES.
@@ -157,7 +158,9 @@ def run_pipeline(
     pages = extract_pages(pdf_path)
     page_texts = [p.text for p in pages]
 
-    predictions: list[PagePrediction] = classifier.classify(page_texts)
+    predictions: list[PagePrediction] = classifier.classify(
+        page_texts, frozenset(p.page_number for p in pages if p.is_blank)
+    )
     ranges = detect_boundaries(predictions)
 
     os.makedirs(output_dir, exist_ok=True)

@@ -225,4 +225,9 @@ def handle_error(e):
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5050, host="0.0.0.0")
+    # Safe by default: local connections only, debugger off (see README).
+    app.run(
+        debug=os.getenv("INFRRAGMENT_DEBUG") == "1",
+        port=5050,
+        host=os.getenv("INFRRAGMENT_HOST") or "127.0.0.1",
+    )
