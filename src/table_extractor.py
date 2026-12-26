@@ -1,27 +1,34 @@
 """
 table_extractor.py
 --------------------
-Secondary to the pagination work, but the InfrX brief calls out tables
-explicitly, so this gives each detected document instance a best-effort
-shot at structured tables -- useful for things like a multi-page bank
-statement's transaction history.
+Extracts structured tables from a page range of a PDF.
 
-Approach: run pdfplumber's table detector per page within the document's
-page range, then stitch pages together by dropping a repeated header row
-when it reappears on a continuation page (a very common real-world
-pattern: the header repeats verbatim at the top of every page of the
-table). This is intentionally simple -- a real system would want column
-alignment/fuzzy-header-matching across pages, which is its own project.
+Strategy (two-pass):
+  1. pdfplumber  — fast, text-layer aware; works great on born-digital PDFs.
+  2. camelot-py  — lattice mode (ghostscript-backed); used as a fallback ONLY
+     when pdfplumber finds no tables in a given range. camelot excels at
+     image-rendered tables with visible grid lines.
+
+This means we never pay the camelot overhead when pdfplumber already succeeds,
+which keeps the common case cheap.
 """
 from __future__ import annotations
 
+import logging
+
 import pdfplumber
+
+logger = logging.getLogger(__name__)
 
 TABULAR_DOC_TYPES = {"Bank_Statement", "Pay_Stub"}
 
 
-def extract_tables_for_range(pdf_path: str, start_page: int, end_page: int) -> list[list[str]]:
-    """Return a single stitched table (list of rows) for the given 1-indexed page range."""
+# ---------------------------------------------------------------------------
+# pdfplumber pass
+# ---------------------------------------------------------------------------
+
+def _extract_via_pdfplumber(pdf_path: str, start_page: int, end_page: int) -> list[list[str]]:
+    """Return a stitched table using pdfplumber. Returns [] if nothing found."""
     rows: list[list[str]] = []
     header: list[str] | None = None
 
@@ -38,7 +45,73 @@ def extract_tables_for_range(pdf_path: str, start_page: int, end_page: int) -> l
                 if this_header == header:
                     rows.extend(body)
                 else:
-                    # Header didn't repeat verbatim on this page; treat
-                    # the whole table (including its first row) as data.
+                    # Header didn't repeat verbatim; treat entire table as data.
                     rows.extend(table)
+    return rows
+
+
+# ---------------------------------------------------------------------------
+# camelot fallback pass
+# ---------------------------------------------------------------------------
+
+def _extract_via_camelot(pdf_path: str, start_page: int, end_page: int) -> list[list[str]]:
+    """
+    Fallback: use camelot-py (lattice mode) when pdfplumber finds nothing.
+    Returns [] if camelot is not installed or finds no tables.
+    """
+    try:
+        import camelot  # type: ignore
+    except ImportError:
+        logger.debug("camelot-py not installed; skipping camelot fallback.")
+        return []
+
+    page_range = f"{start_page}-{end_page}"
+    rows: list[list[str]] = []
+    header: list[str] | None = None
+
+    try:
+        # Try lattice first (grid lines), then stream (whitespace-based)
+        for flavor in ("lattice", "stream"):
+            tables = camelot.read_pdf(pdf_path, pages=page_range, flavor=flavor)
+            if tables and tables.n > 0:
+                for t in tables:
+                    df = t.df
+                    table_rows = df.values.tolist()
+                    if not table_rows:
+                        continue
+                    this_header = [str(c) for c in table_rows[0]]
+                    body = [[str(c) for c in r] for r in table_rows[1:]]
+                    if header is None:
+                        header = this_header
+                        rows.append(header)
+                    if this_header == header:
+                        rows.extend(body)
+                    else:
+                        rows.extend([[str(c) for c in r] for r in table_rows])
+                if rows:
+                    break  # found something, no need to try stream mode
+    except Exception as exc:
+        logger.warning("camelot extraction failed for pages %s: %s", page_range, exc)
+
+    return rows
+
+
+# ---------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------
+
+def extract_tables_for_range(pdf_path: str, start_page: int, end_page: int) -> list[list[str]]:
+    """
+    Return a single stitched table (list of rows) for the given 1-indexed page range.
+
+    Tries pdfplumber first; falls back to camelot only if pdfplumber finds nothing.
+    """
+    rows = _extract_via_pdfplumber(pdf_path, start_page, end_page)
+    if not rows:
+        logger.debug(
+            "pdfplumber found no tables in pages %d-%d; trying camelot fallback.",
+            start_page,
+            end_page,
+        )
+        rows = _extract_via_camelot(pdf_path, start_page, end_page)
     return rows
