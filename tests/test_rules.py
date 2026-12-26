@@ -1,7 +1,9 @@
 """Rule checks on plain page text: python -m unittest discover tests"""
+import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -9,6 +11,7 @@ from src.boundary_detector import detect_boundaries
 from src.doc_signatures import match_doc_type
 from src.page_classifier import HeuristicClassifier
 
+from src import pipeline
 from src.table_extractor import Table, _join
 
 LOAN = "UNIFORM RESIDENTIAL LOAN APPLICATION\nBorrower Jane Doe loan amount 310,000"
@@ -27,6 +30,32 @@ def split(*pages, blank=()):
 
 def stamp(pages, total=None):
     return [f"{p}\nPage {i} of {total or len(pages)}" for i, p in enumerate(pages, 1)]
+
+
+class GeminiTitles(unittest.TestCase):
+    def setUp(self):
+        pipeline._answers.clear()
+        pipeline._calls.update(day="", count=0)
+
+    def name(self, snippet="text", **ask):
+        entry = {"doc_type": "Pay_Stub", "start_page": 1, "end_page": 1, "text_snippet": snippet}
+        with mock.patch.object(pipeline, "_ask_gemini", **ask) as call:
+            pipeline.gemini_enrich_manifest([entry], "test")
+        return entry["friendly_name"], entry["folder_category"], call.call_count
+
+    def test_answer_is_used_and_reused(self):
+        good = {0: {"friendly_name": "January pay", "folder_category": "Income"}}
+        self.assertEqual(self.name(return_value=good), ("January pay", "Income", 1))
+        self.assertEqual(self.name(return_value=good), ("January pay", "Income", 0))
+
+    def test_failure_or_odd_answer_uses_type_name(self):
+        self.assertEqual(self.name(side_effect=TimeoutError), ("Pay Stub", "Uncategorized", 1))
+        self.assertEqual(self.name(return_value={0: {"friendly_name": None}}), ("Pay Stub", "Uncategorized", 1))
+
+    def test_daily_limit(self):
+        with mock.patch.dict(os.environ, INFRRAGMENT_GEMINI_DAILY_LIMIT="2"):
+            calls = [self.name(str(i), return_value={})[2] for i in range(4)]
+        self.assertEqual(calls, [1, 1, 0, 0])
 
 
 class Tables(unittest.TestCase):

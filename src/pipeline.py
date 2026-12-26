@@ -17,6 +17,7 @@ import csv
 import json
 import logging
 import os
+import threading
 import time
 
 from . import table_extractor
@@ -32,6 +33,33 @@ logger = logging.getLogger(__name__)
 # Gemini folder/name enrichment
 # ---------------------------------------------------------------------------
 
+# Answers already given, so the same package (the website's sample, mostly) is
+# only sent once. Both this and the daily count start afresh with the server.
+_answers: dict[str, dict] = {}
+_calls = {"day": "", "count": 0}
+_calls_lock = threading.Lock()
+
+
+def _may_call_gemini() -> bool:
+    """Count one call against INFRRAGMENT_GEMINI_DAILY_LIMIT (unset = no limit)."""
+    limit = int(os.getenv("INFRRAGMENT_GEMINI_DAILY_LIMIT") or 0)
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    with _calls_lock:
+        if _calls["day"] != today:
+            _calls.update(day=today, count=0)
+        if limit and _calls["count"] >= limit:
+            return False
+        _calls["count"] += 1
+        return True
+
+
+def _use_type_names(manifest_entries: list[dict]) -> list[dict]:
+    for entry in manifest_entries:
+        entry.setdefault("friendly_name", entry["doc_type"].replace("_", " "))
+        entry.setdefault("folder_category", "Uncategorized")
+    return manifest_entries
+
+
 def gemini_enrich_manifest(manifest_entries: list[dict], gemini_api_key: str) -> list[dict]:
     """
     Use Gemini to assign a human-friendly name and a logical folder category to
@@ -39,8 +67,8 @@ def gemini_enrich_manifest(manifest_entries: list[dict], gemini_api_key: str) ->
 
     The function sends a single batched request describing all detected
     document types and instances, then maps the returned labels back onto
-    the entries. If the API call fails for any reason the original entries
-    are returned unchanged (graceful degradation).
+    the entries. If the call fails, or the daily limit is reached, documents
+    are named after their type instead.
 
     Parameters
     ----------
@@ -61,9 +89,7 @@ def gemini_enrich_manifest(manifest_entries: list[dict], gemini_api_key: str) ->
         from google.genai import types
     except ImportError:
         logger.warning("google-genai package not installed; skipping Gemini enrichment.")
-        return manifest_entries
-
-    client = genai.Client(api_key=gemini_api_key)
+        return _use_type_names(manifest_entries)
 
     # Build a compact description of each entry for the prompt
     doc_descriptions = []
@@ -96,31 +122,33 @@ def gemini_enrich_manifest(manifest_entries: list[dict], gemini_api_key: str) ->
     )
 
     try:
-        response = client.models.generate_content(
-            model='gemini-3.1-flash-lite',
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                temperature=0.2,
-            ),
-        )
-        
-        raw = response.text.strip()
-        enrichments = json.loads(raw)
-        enrichment_map = {item["index"]: item for item in enrichments}
-
+        if prompt not in _answers and not _may_call_gemini():
+            logger.warning("Daily Gemini limit reached; using type names.")
+            return _use_type_names(manifest_entries)
+        if prompt not in _answers:
+            _answers[prompt] = _ask_gemini(genai, types, gemini_api_key, prompt)
+            if len(_answers) > 50:
+                _answers.pop(next(iter(_answers)))
         for i, entry in enumerate(manifest_entries):
-            gpt = enrichment_map.get(i, {})
-            entry["friendly_name"] = gpt.get("friendly_name", entry["doc_type"].replace("_", " "))
-            entry["folder_category"] = gpt.get("folder_category", "Uncategorized")
-
+            answer = _answers[prompt].get(i, {})
+            entry["friendly_name"] = str(answer.get("friendly_name") or entry["doc_type"].replace("_", " "))[:120]
+            entry["folder_category"] = str(answer.get("folder_category") or "Uncategorized")[:60]
     except Exception as exc:
         logger.warning("Gemini enrichment failed: %s — falling back to raw doc_type names.", exc)
-        for entry in manifest_entries:
-            entry.setdefault("friendly_name", entry["doc_type"].replace("_", " "))
-            entry.setdefault("folder_category", "Uncategorized")
+        _use_type_names(manifest_entries)
 
     return manifest_entries
+
+
+def _ask_gemini(genai, types, api_key: str, prompt: str) -> dict:
+    # Give up after 20 seconds rather than keep the upload waiting.
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=20_000))
+    response = client.models.generate_content(
+        model="gemini-3.1-flash-lite",
+        contents=prompt,
+        config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2),
+    )
+    return {item["index"]: item for item in json.loads(response.text)}
 
 
 # ---------------------------------------------------------------------------
@@ -190,9 +218,7 @@ def run_pipeline(
     if gemini_api_key:
         manifest_entries = gemini_enrich_manifest(manifest_entries, gemini_api_key)
     else:
-        for entry in manifest_entries:
-            entry.setdefault("friendly_name", entry["doc_type"].replace("_", " "))
-            entry.setdefault("folder_category", "Uncategorized")
+        _use_type_names(manifest_entries)
 
     manifest = {
         "source_pdf": os.path.basename(pdf_path),
