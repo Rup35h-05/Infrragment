@@ -458,6 +458,7 @@
     .empty-btn.secondary { background: none; border: 1px solid var(--border-active); box-shadow: none; }
     .sample-note { font-size: 12px; color: var(--text-secondary); text-align: center; max-width: 380px; line-height: 1.6; }
     .sample-note a, .upload-modal a { color: #a78bfa; text-decoration: underline; }
+    .thumb-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-secondary); }
     .upload-notice:empty { display: none; }
     .link-btn { font-size: 12px; color: #a78bfa; text-decoration: underline; }
 
@@ -1368,7 +1369,8 @@ function makeCard(doc, idx){
   card.innerHTML = `
     <div class="card-thumb">
       ${thumbUrl
-        ? `<img src="${thumbUrl}" alt="thumbnail"
+        ? `<div class="thumb-loading">Loading preview…</div>
+           <img src="${thumbUrl}" alt="" onload="this.previousElementSibling?.remove()"
                onerror="this.parentElement.innerHTML='<div class=\\'thumb-placeholder\\'><div class=\\'ph-icon\\'>📄</div><div>${esc(doc.doc_type)}</div></div>'" />`
         : `<div class="thumb-placeholder"><div class="ph-icon">📄</div><div>${esc(doc.doc_type)}</div></div>`}
     </div>

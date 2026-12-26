@@ -17,4 +17,4 @@ ENV INFRRAGMENT_DELETE_AFTER_MINUTES=30 INFRRAGMENT_MAX_MB=20 INFRRAGMENT_MAX_PA
     INFRRAGMENT_GEMINI_DAILY_LIMIT=100 OMP_THREAD_LIMIT=1
 
 # One worker: the daily Gemini count and the one-PDF-at-a-time rule live in its memory.
-CMD exec gunicorn --bind "0.0.0.0:${PORT:-5050}" --workers 1 --threads 8 --timeout 300 app:app
+CMD exec gunicorn --bind "0.0.0.0:${PORT:-5050}" --workers 1 --threads 16 --timeout 300 app:app

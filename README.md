@@ -1,5 +1,9 @@
 # Infrragment
 
+**[Try the live demo](https://infrragment.onrender.com/)** and click **Try a sample**; no sign-up needed.
+It runs on a small free server, so it can take a while to wake up and the sample takes longer than on your own computer.
+Please don't upload anything private: short text excerpts go to Google Gemini.
+
 A working prototype that takes one large, undifferentiated multi-document PDF
 and recovers the individual documents inside it — the exact start and end
 page of every instance, including telling apart several documents of the
