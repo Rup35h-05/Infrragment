@@ -5,9 +5,9 @@ and recovers the individual documents inside it — the exact start and end
 page of every instance, including telling apart several documents of the
 *same type* sitting back to back (e.g. three copies of the same form,
 distinguished only by a date or reference number on each one) — then writes
-each one out as its own PDF plus a machine-readable `manifest.json`. As a
-secondary feature, it also stitches multi-page tables found inside those
-documents into a single clean CSV per document.
+each one out as its own PDF plus a machine-readable `manifest.json`. It also
+extracts tables from bank statements and pay stubs, one CSV per table, joining
+a table that runs across several pages.
 
 ## Where the approach comes from
 
@@ -90,8 +90,10 @@ python cli.py split /path/to/your_document_package.pdf -o output_dir
 
 Output directory contains one PDF per detected document instance, a
 `manifest.json` describing every instance (type, page range, confidence,
-whether it's flagged for manual review and why), and a `_table.csv` for any document
-whose type is registered in `table_extractor.TABULAR_DOC_TYPES`.
+whether it's flagged for manual review and why), and a CSV for each table (`_table_1.csv`,
+`_table_2.csv`, ...) in any document whose type is registered in
+`table_extractor.TABULAR_DOC_TYPES`. A table that runs over a page break is joined
+into one file; different tables stay apart.
 
 ## Web dashboard
 
@@ -207,9 +209,10 @@ government forms, blank and filled in.
   unfamiliar document type depends entirely on the similarity-fallback path,
   which is weaker than a trained classifier — exactly why `TrainableClassifier`
   exists as the upgrade path once labeled samples are available.
-- **Table stitching is intentionally simple** (exact header-row match across
-  pages). Real-world documents sometimes reformat or omit the header on
-  continuation pages; a more robust version would do fuzzy column alignment.
+- **Table extraction needs full grid lines.** Tables without them, scanned
+  tables, and tables in types other than bank statements and pay stubs are
+  missed. Tables are joined across pages by matching headings or, if those are
+  not repeated, by matching column positions.
 - **Mismatched/orphan boundary cases are surfaced, not resolved.** The
   `needs_review` flag in the manifest is the intended hook for a
   human-in-the-loop step, matching the confidence-threshold philosophy the

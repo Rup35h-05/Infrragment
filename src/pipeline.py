@@ -143,7 +143,7 @@ def run_pipeline(
     classifier: an object with .classify(page_texts, blank_pages)
         -> list[PagePrediction].
         Defaults to HeuristicClassifier() (no training data required).
-    extract_tables: if True, also writes a stitched CSV per document
+    extract_tables: if True, also writes one CSV per table for each document
         instance whose doc_type is in table_extractor.TABULAR_DOC_TYPES.
     gemini_api_key: if provided, Gemini is called to enrich the manifest with
         friendly_name and folder_category fields.
@@ -169,14 +169,22 @@ def run_pipeline(
     if extract_tables:
         for entry in manifest_entries:
             if entry["doc_type"] in table_extractor.TABULAR_DOC_TYPES:
-                rows = table_extractor.extract_tables_for_range(
+                # "tables" is only set for types that were searched; [] means none found.
+                entry["tables"] = []
+                tables = table_extractor.extract_tables_for_range(
                     pdf_path, entry["start_page"], entry["end_page"]
                 )
-                if rows:
-                    csv_name = entry["file"].replace(".pdf", "_table.csv")
+                for n, table in enumerate(tables, 1):
+                    csv_name = entry["file"].replace(".pdf", f"_table_{n}.csv")
                     with open(os.path.join(output_dir, csv_name), "w", newline="") as f:
-                        csv.writer(f).writerows(rows)
-                    entry["table_file"] = csv_name
+                        csv.writer(f).writerows(table.rows)
+                    entry["tables"].append({
+                        "file": csv_name,
+                        "start_page": table.start_page,
+                        "end_page": table.end_page,
+                        "rows": len(table.rows) - 1,  # not counting the headings
+                        "note": table.note,
+                    })
 
     # Gemini enrichment (optional — gracefully skipped if key is absent)
     if gemini_api_key:

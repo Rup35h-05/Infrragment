@@ -9,6 +9,8 @@ from src.boundary_detector import detect_boundaries
 from src.doc_signatures import match_doc_type
 from src.page_classifier import HeuristicClassifier
 
+from src.table_extractor import Table, _join
+
 LOAN = "UNIFORM RESIDENTIAL LOAN APPLICATION\nBorrower Jane Doe loan amount 310,000"
 LOAN_MORE = "Borrower Jane Doe loan amount and housing expense declarations"
 W2 = "FORM W-2\nWage and Tax Statement\nTax Year: 2021\nEmployee Jane Doe wages 84,200"
@@ -25,6 +27,33 @@ def split(*pages, blank=()):
 
 def stamp(pages, total=None):
     return [f"{p}\nPage {i} of {total or len(pages)}" for i, p in enumerate(pages, 1)]
+
+
+class Tables(unittest.TestCase):
+    HEAD = ["Date", "Amount"]
+    COLS = [50.0, 200.0]
+
+    def joined(self, *tables):
+        return [(t.start_page, t.end_page, len(t.rows), bool(t.note)) for t in _join(list(tables))]
+
+    def test_repeated_headings_join(self):
+        self.assertEqual(self.joined(
+            Table([self.HEAD, ["01/02", "5"]], 1, 1, self.COLS), Table([self.HEAD, ["01/03", "6"]], 2, 2, self.COLS),
+            Table([self.HEAD, ["01/04", "7"]], 3, 3, self.COLS)), [(1, 3, 4, False)])
+
+    def test_missing_headings_join_with_a_note(self):
+        self.assertEqual(self.joined(
+            Table([self.HEAD, ["01/02", "5"]], 1, 1, self.COLS), Table([["01/03", "6"]], 2, 2, [51.0, 199.0])),
+            [(1, 2, 3, True)])
+
+    def test_different_tables_stay_apart(self):
+        first = lambda: Table([self.HEAD, ["01/02", "5"]], 1, 1, self.COLS)  # noqa: E731
+        for other in (Table([["Fee", "Total"], ["Wire", "9"]], 2, 2, self.COLS),        # new headings
+                      Table([["01/03", "6", "x"]], 2, 2, [50.0, 200.0, 300.0]),         # more columns
+                      Table([["01/03", "6"]], 2, 2, [50.0, 320.0]),                     # columns elsewhere
+                      Table([["01/03", "6"]], 3, 3, self.COLS),                         # a page in between
+                      Table([self.HEAD, ["01/03", "6"]], 1, 1, self.COLS)):             # same page
+            self.assertEqual(len(self.joined(first(), other)), 2)
 
 
 class Titles(unittest.TestCase):

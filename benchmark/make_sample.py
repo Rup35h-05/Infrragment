@@ -161,6 +161,8 @@ def bank_statement():
     for day, what, amount in entries:
         balance += amount
         rows.append([day, what, f"{amount:,.2f}", f"{balance:,.2f}"])
+    paid_in = sum(a for _, _, a in entries if a > 0)
+    paid_out = sum(a for _, _, a in entries if a < 0)
     head, widths = ["Date", "Description", "Amount", "Balance"], [60, 250, 85, 85]
     note = Paragraph("Transactions, continued", _S["Heading3"])
     return _pages([
@@ -168,7 +170,10 @@ def bank_statement():
         Paragraph("Account Statement", _S["Title"]),
         Paragraph("Statement Period: January 2025", _S["BodyText"]),
         _facts([["Account holder", "Jordan A Example"], ["Account", "Checking, ending 0042"],
-                ["Opening balance", "$3,412.60"], ["Closing balance", f"${balance:,.2f}"]]),
+                ]),
+        Spacer(1, 16),
+        _table([["Opening balance", "Deposits", "Withdrawals", "Closing balance"],
+                ["3,412.60", f"{paid_in:,.2f}", f"{paid_out:,.2f}", f"{balance:,.2f}"]], [120] * 4),
         Spacer(1, 16), _table([head] + rows[:7], widths), PageBreak(),
         note, _table([head] + rows[7:14], widths), PageBreak(),
         note, _table([head] + rows[14:], widths), Spacer(1, 16),
