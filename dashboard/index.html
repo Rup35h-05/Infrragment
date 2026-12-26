@@ -545,6 +545,14 @@
     .no-table-icon { font-size: 24px; opacity: .3; }
 
     .tbl-wrap { overflow-x: auto; }
+    .tbl-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 9px; }
+    .tbl-picker { display:flex; flex-wrap:wrap; gap:6px; }
+    .tbl-pick { padding:5px 10px; font-size:11px; color:var(--text-secondary); border:1px solid var(--border); border-radius:var(--radius-sm); }
+    .tbl-pick:hover { color:var(--text-primary); }
+    .tbl-pick[aria-pressed="true"] { color:var(--text-primary); border-color:var(--border-active); background:rgba(124,58,237,0.15); }
+    .tbl-download { font-size:11px; color:#a78bfa; text-decoration:underline; }
+    .tbl-note { font-size:11px; color:var(--amber); padding:0 9px 8px; }
+    .tbl-note:empty { display:none; }
     table.dtable { width:100%; border-collapse:collapse; font-size:11px; }
     table.dtable th {
       background: rgba(124,58,237,0.1); color:var(--text-secondary); font-weight:600;
@@ -846,9 +854,14 @@ Infrragment    </div>
         <div class="tab-panel" id="tab-table">
           <div class="no-table" id="no-table">
             <div class="no-table-icon">📊</div>
-            <div>No table data found for this document</div>
+            <div id="no-table-text"></div>
           </div>
           <div class="tbl-wrap hidden" id="tbl-wrap">
+            <div class="tbl-bar">
+              <div class="tbl-picker" id="tbl-picker"></div>
+              <a class="tbl-download" id="tbl-download" href="#" download>⬇ Download table (CSV)</a>
+            </div>
+            <div class="tbl-note" id="tbl-note"></div>
             <table class="dtable">
               <thead id="dtable-head"></thead>
               <tbody id="dtable-body"></tbody>
@@ -1347,7 +1360,7 @@ function makeCard(doc, idx){
     <div class="card-meta">
       <span>📄 pp.${doc.start_page}–${doc.end_page}</span>
       <span>${doc.page_count} pg${doc.page_count!==1?'s':''}</span>
-      ${doc.table_file?'<span title="Has table">📊</span>':''}
+      ${(doc.tables||[]).length?`<span title="${doc.tables.length} table${doc.tables.length===1?'':'s'}">📊</span>`:''}
     </div>
     <div>
       <div class="conf-label"><span>Confidence</span><span style="color:${confClr}">${confPct}%</span></div>
@@ -1475,29 +1488,49 @@ function selectDocByFile(filename){
   dl.download = doc.file;
 
   // Table
-  const tb = document.getElementById('dtab-table-badge');
-  if(doc.table_file) tb.classList.remove('hidden'); else tb.classList.add('hidden');
-  loadTable(doc);
+  showTables(doc);
 
   // Metadata
   renderMeta(doc);
 }
 
-async function loadTable(doc){
-  const noTbl = document.getElementById('no-table');
-  const wrap  = document.getElementById('tbl-wrap');
-  noTbl.style.display='flex'; wrap.classList.add('hidden');
+function tableLabel(t, i){
+  return `Table ${i+1} · ${pageRange(t.start_page,t.end_page).toLowerCase()} · ${t.rows} row${t.rows===1?'':'s'}`;
+}
 
-  if(!S.sessionId) return;
+function showTables(doc){
+  const tables = doc.tables || [];
+  document.getElementById('dtab-table-badge').textContent = tables.length;
+  document.getElementById('dtab-table-badge').classList.toggle('hidden', !tables.length);
+  document.getElementById('no-table').style.display = tables.length ? 'none' : 'flex';
+  document.getElementById('no-table-text').textContent = doc.tables
+    ? 'No tables found. Scanned tables and tables without full grid lines can be missed.'
+    : 'Tables are only read from bank statements and pay stubs.';
+  document.getElementById('tbl-wrap').classList.toggle('hidden', !tables.length);
+  const picker = document.getElementById('tbl-picker');
+  picker.innerHTML = tables.map((t,i)=>`<button class="tbl-pick" aria-pressed="false">${esc(tableLabel(t,i))}</button>`).join('');
+  [...picker.children].forEach((b,i)=>{ b.onclick = () => loadTable(doc, i); });
+  if(tables.length) loadTable(doc, 0);
+}
+
+async function loadTable(doc, i){
+  const t = doc.tables[i];
+  const url = '/api/output/'+S.sessionId+'/table/'+encodeURIComponent(t.file);
+  const buttons = [...document.getElementById('tbl-picker').children];
+  buttons.forEach((b,k)=>b.setAttribute('aria-pressed', k===i));
+  S.shownTable = t;
+  const dl = document.getElementById('tbl-download');
+  dl.href = url + '?download=1';
+  dl.download = t.file;
+  document.getElementById('tbl-note').textContent = t.note || '';
   try{
-    const res  = await fetch('/api/output/'+S.sessionId+'/table/'+encodeURIComponent(doc.file));
+    const res = await fetch(url);
+    if(!res.ok) throw new Error(res.statusText);
     const data = await res.json();
-    if(data.found && data.rows?.length){
-      renderTable(data.rows);
-      noTbl.style.display='none'; wrap.classList.remove('hidden');
-      document.getElementById('dtab-table-badge').classList.remove('hidden');
-    }
-  } catch(e){ /* silent */ }
+    if(S.shownTable === t) renderTable(data.rows);  // ignore a slow answer for an earlier pick
+  } catch(e){
+    if(S.shownTable === t){ renderTable([]); document.getElementById('tbl-note').textContent = 'This table could not be loaded.'; }
+  }
 }
 
 function renderTable(rows){
@@ -1540,7 +1573,7 @@ function renderMeta(doc){
     <div class="mg">
       <div class="mg-title">Files</div>
       ${mr('PDF File',doc.file)}
-      ${mr('Table CSV',doc.table_file||'—')}
+      ${mr('Tables',(doc.tables||[]).map(t=>t.file).join(', ')||'—')}
     </div>
   `;
 }

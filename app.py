@@ -194,19 +194,19 @@ def thumbnail(sid: str, filename: str):
 
 @app.get("/api/output/<sid>/table/<path:filename>")
 def get_table(sid: str, filename: str):
-    """Return table CSV rows as a JSON array of arrays."""
+    """One extracted table: rows as JSON, or the CSV itself with ?download=1."""
     d = _require_session(sid)
-    # Accept either the .csv filename or the source .pdf filename
-    csv_name = filename if filename.endswith(".csv") else filename.replace(".pdf", "_table.csv")
-    csv_path = d / csv_name
-    if not csv_path.exists():
-        return jsonify({"rows": [], "found": False})
+    # Only files the manifest lists as tables, so nothing else can be fetched here.
+    with open(_manifest_path(sid)) as mf:
+        listed = {t["file"] for doc in json.load(mf)["documents"] for t in doc.get("tables", [])}
+    csv_path = d / filename
+    if filename not in listed or not csv_path.exists():
+        abort(404, description="Table not found.")
 
+    if request.args.get("download"):
+        return send_file(str(csv_path.resolve()), mimetype="text/csv", as_attachment=True, download_name=filename)
     with open(csv_path, newline="") as cf:
-        reader = csv.reader(cf)
-        rows = list(reader)
-
-    return jsonify({"rows": rows, "found": bool(rows)})
+        return jsonify({"rows": list(csv.reader(cf))})
 
 
 # ---------------------------------------------------------------------------
