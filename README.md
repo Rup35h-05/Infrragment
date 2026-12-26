@@ -13,6 +13,14 @@ each one out as its own PDF plus a machine-readable `manifest.json`. It also
 extracts tables from bank statements and pay stubs, one CSV per table, joining
 a table that runs across several pages.
 
+**The sample, split and checked against its answer key** (all details are made up):
+
+![Dashboard showing 8 of 8 sample documents split correctly, with a preview card for each](docs/sample-result.jpg)
+
+**Each table is kept separate, can be downloaded as CSV, and is joined when it runs over several pages:**
+
+![Table tab showing 21 transactions joined from a three-page bank statement](docs/tables.jpg)
+
 ## Where the approach comes from
 
 The approach is adapted from the "Multi Page Document Classification using
