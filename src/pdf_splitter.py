@@ -80,6 +80,7 @@ def split_pdf(
                 "needs_review": rng.closing_reason
                 in {"mismatched_last_page_type", "orphan_last_page"}
                 or rng.avg_confidence < 0.6,
+                "text_snippet": first_page_text[:500].replace("\n", " ").strip()
             }
         )
 
