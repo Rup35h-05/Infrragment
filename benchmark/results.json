@@ -1,0 +1,6722 @@
+{
+ "clean": [
+  {
+   "file": "clean_1.pdf",
+   "pages": 18,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      1,
+      3
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      4,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      10,
+      11
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      14,
+      15
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      16,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "file": "clean_2.pdf",
+   "pages": 17,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      5,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.78,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      11,
+      15
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      16,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "file": "clean_3.pdf",
+   "pages": 20,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      3,
+      4
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      6,
+      8
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      9,
+      12
+     ]
+    },
+    {
+     "confidence": 0.78,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      13,
+      17
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      18,
+      18
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      19,
+      19
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      20,
+      20
+     ]
+    }
+   ]
+  }
+ ],
+ "no_footers": [
+  {
+   "file": "no_footers_1.pdf",
+   "pages": 18,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.5625,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      1,
+      4
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      5,
+      6
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      9,
+      10
+     ]
+    },
+    {
+     "confidence": 0.5625,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      11,
+      14
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      16,
+      16
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      17,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "file": "no_footers_2.pdf",
+   "pages": 18,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.5625,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      4,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      9,
+      10
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      11,
+      12
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      13,
+      14
+     ]
+    },
+    {
+     "confidence": 0.5625,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      15,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "file": "no_footers_3.pdf",
+   "pages": 17,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      5,
+      7
+     ]
+    },
+    {
+     "confidence": 0.5625,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      8,
+      11
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      13,
+      15
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      16,
+      16
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      17,
+      17
+     ]
+    }
+   ]
+  }
+ ],
+ "no_footers_fresh": [
+  {
+   "file": "no_footers_fresh_1.pdf",
+   "pages": 19,
+   "docs": 9,
+   "found": 19,
+   "boundaries_ok": 4,
+   "fully_right": 4,
+   "missed_starts": 0,
+   "false_starts": 10,
+   "outputs": [
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Bank_Statement",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Bank_Statement",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Loan_Application",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Form_1040",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Form_1040",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      16,
+      16
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      17,
+      17
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      18,
+      18
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      19,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "file": "no_footers_fresh_2.pdf",
+   "pages": 18,
+   "docs": 9,
+   "found": 18,
+   "boundaries_ok": 4,
+   "fully_right": 4,
+   "missed_starts": 0,
+   "false_starts": 9,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Form_1040",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Bank_Statement",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Form_1040",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Loan_Application",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Bank_Statement",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      16,
+      16
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      17,
+      17
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      18,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "file": "no_footers_fresh_3.pdf",
+   "pages": 17,
+   "docs": 9,
+   "found": 17,
+   "boundaries_ok": 5,
+   "fully_right": 5,
+   "missed_starts": 0,
+   "false_starts": 8,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Bank_Statement",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Loan_Application",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Bank_Statement",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Form_1040",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      16,
+      16
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      17,
+      17
+     ]
+    }
+   ]
+  }
+ ],
+ "repeated_titles": [
+  {
+   "file": "repeated_titles_1.pdf",
+   "pages": 18,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      1,
+      5
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      10,
+      13
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      14,
+      15
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      16,
+      17
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      18,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "file": "repeated_titles_2.pdf",
+   "pages": 15,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      1,
+      3
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      7,
+      8
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      10,
+      12
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      14,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "file": "repeated_titles_3.pdf",
+   "pages": 19,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      1,
+      4
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      5,
+      6
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      7,
+      8
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      11,
+      13
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      14,
+      17
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      18,
+      18
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      19,
+      19
+     ]
+    }
+   ]
+  }
+ ],
+ "other_page_numbers": [
+  {
+   "file": "other_page_numbers_1.pdf",
+   "pages": 17,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.775,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      2,
+      3
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.5625,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      5,
+      8
+     ]
+    },
+    {
+     "confidence": 0.775,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      9,
+      10
+     ]
+    },
+    {
+     "confidence": 0.7833,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      11,
+      13
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.775,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      15,
+      16
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      17,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "file": "other_page_numbers_2.pdf",
+   "pages": 15,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      2,
+      3
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      5,
+      6
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.775,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      9,
+      10
+     ]
+    },
+    {
+     "confidence": 0.5625,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      11,
+      14
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      15,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "file": "other_page_numbers_3.pdf",
+   "pages": 19,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.5625,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      2,
+      5
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.775,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      7,
+      8
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      9,
+      11
+     ]
+    },
+    {
+     "confidence": 0.7875,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      12,
+      15
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      16,
+      16
+     ]
+    },
+    {
+     "confidence": 0.775,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      17,
+      18
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      19,
+      19
+     ]
+    }
+   ]
+  }
+ ],
+ "bundle_numbers": [
+  {
+   "file": "bundle_numbers_1.pdf",
+   "pages": 18,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.5625,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      3,
+      6
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      8,
+      9
+     ]
+    },
+    {
+     "confidence": 0.5625,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      10,
+      13
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      14,
+      15
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      16,
+      16
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      17,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "file": "bundle_numbers_2.pdf",
+   "pages": 16,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      3,
+      4
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      5,
+      6
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      7,
+      9
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      10,
+      12
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      14,
+      15
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      16,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "file": "bundle_numbers_3.pdf",
+   "pages": 17,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      2,
+      3
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      4,
+      5
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      7,
+      8
+     ]
+    },
+    {
+     "confidence": 0.55,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      9,
+      13
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      15,
+      16
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      17,
+      17
+     ]
+    }
+   ]
+  }
+ ],
+ "same_type_run": [
+  {
+   "file": "same_type_run_1.pdf",
+   "pages": 22,
+   "docs": 9,
+   "found": 11,
+   "boundaries_ok": 7,
+   "fully_right": 7,
+   "missed_starts": 0,
+   "false_starts": 2,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      2,
+      4
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Bank_Statement",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      7,
+      8
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      9,
+      10
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.5625,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      12,
+      15
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Bank_Statement",
+     "pages": [
+      16,
+      18
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      19,
+      19
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      20,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "file": "same_type_run_2.pdf",
+   "pages": 23,
+   "docs": 9,
+   "found": 13,
+   "boundaries_ok": 6,
+   "fully_right": 6,
+   "missed_starts": 0,
+   "false_starts": 4,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      2,
+      4
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Bank_Statement",
+     "pages": [
+      5,
+      7
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Bank_Statement",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.5625,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      12,
+      15
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      16,
+      16
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      17,
+      18
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Bank_Statement",
+     "pages": [
+      19,
+      19
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      20,
+      20
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      21,
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "file": "same_type_run_3.pdf",
+   "pages": 25,
+   "docs": 9,
+   "found": 11,
+   "boundaries_ok": 7,
+   "fully_right": 7,
+   "missed_starts": 0,
+   "false_starts": 2,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      2,
+      4
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      5,
+      7
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Bank_Statement",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.45,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      9,
+      10
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      11,
+      13
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Bank_Statement",
+     "pages": [
+      15,
+      16
+     ]
+    },
+    {
+     "confidence": 0.45,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      17,
+      18
+     ]
+    },
+    {
+     "confidence": 0.5625,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      19,
+      22
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      23,
+      25
+     ]
+    }
+   ]
+  }
+ ],
+ "unknown_types": [
+  {
+   "file": "unknown_types_1.pdf",
+   "pages": 16,
+   "docs": 8,
+   "found": 8,
+   "boundaries_ok": 8,
+   "fully_right": 8,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.9,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      3,
+      6
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      7,
+      8
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      9,
+      11
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      12,
+      13
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      16,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "file": "unknown_types_2.pdf",
+   "pages": 16,
+   "docs": 8,
+   "found": 8,
+   "boundaries_ok": 8,
+   "fully_right": 8,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.8333,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      1,
+      3
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      5,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      10,
+      13
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      15,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "file": "unknown_types_3.pdf",
+   "pages": 18,
+   "docs": 8,
+   "found": 8,
+   "boundaries_ok": 8,
+   "fully_right": 8,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      2,
+      3
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      4,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      9,
+      12
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      14
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      15,
+      17
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      18,
+      18
+     ]
+    }
+   ]
+  }
+ ],
+ "unknown_no_footers": [
+  {
+   "file": "unknown_no_footers_1.pdf",
+   "pages": 16,
+   "docs": 8,
+   "found": 8,
+   "boundaries_ok": 8,
+   "fully_right": 8,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.475,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      2,
+      5
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.45,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      8,
+      9
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.4667,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      11,
+      13
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      14,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "file": "unknown_no_footers_2.pdf",
+   "pages": 15,
+   "docs": 8,
+   "found": 8,
+   "boundaries_ok": 8,
+   "fully_right": 8,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.475,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      2,
+      5
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.5625,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      7,
+      10
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.45,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      14
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      15,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "file": "unknown_no_footers_3.pdf",
+   "pages": 16,
+   "docs": 8,
+   "found": 9,
+   "boundaries_ok": 7,
+   "fully_right": 7,
+   "missed_starts": 0,
+   "false_starts": 1,
+   "outputs": [
+    {
+     "confidence": 0.45,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.475,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      9
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.45,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      11,
+      12
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Loan_Application",
+     "pages": [
+      13,
+      15
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      16,
+      16
+     ]
+    }
+   ]
+  }
+ ],
+ "unknown_fresh": [
+  {
+   "file": "unknown_fresh_1.pdf",
+   "pages": 16,
+   "docs": 8,
+   "found": 15,
+   "boundaries_ok": 4,
+   "fully_right": 4,
+   "missed_starts": 0,
+   "false_starts": 7,
+   "outputs": [
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      4,
+      5
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Loan_Application",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      16,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "file": "unknown_fresh_2.pdf",
+   "pages": 15,
+   "docs": 8,
+   "found": 14,
+   "boundaries_ok": 4,
+   "fully_right": 4,
+   "missed_starts": 0,
+   "false_starts": 6,
+   "outputs": [
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Form_1040",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      15,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "file": "unknown_fresh_3.pdf",
+   "pages": 14,
+   "docs": 8,
+   "found": 14,
+   "boundaries_ok": 5,
+   "fully_right": 5,
+   "missed_starts": 0,
+   "false_starts": 6,
+   "outputs": [
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Bank_Statement",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      14,
+      14
+     ]
+    }
+   ]
+  }
+ ],
+ "reworded_titles": [
+  {
+   "file": "reworded_titles_1.pdf",
+   "pages": 18,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 1,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.78,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      1,
+      5
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      9,
+      10
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      12,
+      15
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      16,
+      17
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      18,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "file": "reworded_titles_2.pdf",
+   "pages": 15,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 1,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      6
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      7,
+      8
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      10,
+      11
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      14
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      15,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "file": "reworded_titles_3.pdf",
+   "pages": 16,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 1,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      2,
+      3
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      7
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.78,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      9,
+      13
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      14,
+      15
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      16,
+      16
+     ]
+    }
+   ]
+  }
+ ],
+ "mentions_others": [
+  {
+   "file": "mentions_others_1.pdf",
+   "pages": 17,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      3,
+      6
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      9,
+      12
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      16,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "file": "mentions_others_2.pdf",
+   "pages": 13,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      3,
+      5
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      7,
+      8
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      9,
+      10
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      13,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "file": "mentions_others_3.pdf",
+   "pages": 17,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      1,
+      4
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      6,
+      9
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      14
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      16,
+      17
+     ]
+    }
+   ]
+  }
+ ],
+ "missing_pages": [
+  {
+   "file": "missing_pages_1.pdf",
+   "pages": 16,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 6,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      5,
+      8
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      9,
+      11
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      15
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      16,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "file": "missing_pages_2.pdf",
+   "pages": 13,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 6,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      5,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      11,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "file": "missing_pages_3.pdf",
+   "pages": 14,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 7,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      5
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      10,
+      11
+     ]
+    },
+    {
+     "confidence": 0.7667,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      12,
+      14
+     ]
+    }
+   ]
+  }
+ ],
+ "blank_backs": [
+  {
+   "file": "blank_backs_1.pdf",
+   "pages": 18,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      1,
+      3
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      4,
+      5
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      6,
+      8
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      10,
+      12
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      13,
+      14
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      16,
+      17
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      18,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "file": "blank_backs_2.pdf",
+   "pages": 21,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      2,
+      3
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      4,
+      6
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      8,
+      11
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      12,
+      15
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      16,
+      17
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      18,
+      19
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      20,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "file": "blank_backs_3.pdf",
+   "pages": 20,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      3,
+      4
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      5,
+      8
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      9,
+      10
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      11,
+      12
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      13,
+      14
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      16,
+      18
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      19,
+      20
+     ]
+    }
+   ]
+  }
+ ],
+ "articles": [
+  {
+   "file": "articles_1.pdf",
+   "pages": 20,
+   "docs": 5,
+   "found": 5,
+   "boundaries_ok": 5,
+   "fully_right": 5,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      7
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      8,
+      14
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.72,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      16,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "file": "articles_2.pdf",
+   "pages": 31,
+   "docs": 5,
+   "found": 5,
+   "boundaries_ok": 5,
+   "fully_right": 5,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      13
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      14,
+      21
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      22,
+      22
+     ]
+    },
+    {
+     "confidence": 0.7556,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      23,
+      31
+     ]
+    }
+   ]
+  },
+  {
+   "file": "articles_3.pdf",
+   "pages": 30,
+   "docs": 5,
+   "found": 5,
+   "boundaries_ok": 5,
+   "fully_right": 5,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      2,
+      11
+     ]
+    },
+    {
+     "confidence": 0.7429,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      12,
+      18
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      19,
+      19
+     ]
+    },
+    {
+     "confidence": 0.7636,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      20,
+      30
+     ]
+    }
+   ]
+  }
+ ],
+ "fax_header": [
+  {
+   "file": "fax_header_1.pdf",
+   "pages": 14,
+   "docs": 8,
+   "found": 8,
+   "boundaries_ok": 8,
+   "fully_right": 8,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.625,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.45,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      7
+     ]
+    },
+    {
+     "confidence": 0.4667,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      8,
+      10
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      12,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "file": "fax_header_2.pdf",
+   "pages": 14,
+   "docs": 8,
+   "found": 8,
+   "boundaries_ok": 8,
+   "fully_right": 8,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.4667,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      5
+     ]
+    },
+    {
+     "confidence": 0.4667,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      8
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.5833,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      12,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "file": "fax_header_3.pdf",
+   "pages": 17,
+   "docs": 8,
+   "found": 8,
+   "boundaries_ok": 8,
+   "fully_right": 8,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "confidence": 0.45,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      4
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.4667,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      8,
+      10
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      11,
+      14
+     ]
+    },
+    {
+     "confidence": 0.4667,
+     "flagged": true,
+     "right": true,
+     "type": "Unclassified",
+     "pages": [
+      15,
+      17
+     ]
+    }
+   ]
+  }
+ ],
+ "ocr_noise": [
+  {
+   "file": "ocr_noise_1.pdf",
+   "pages": 18,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 8,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      3,
+      5
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      7,
+      8
+     ]
+    },
+    {
+     "confidence": 0.7,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      9,
+      11
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.78,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      17
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      18,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "file": "ocr_noise_2.pdf",
+   "pages": 17,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 8,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      1,
+      3
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.7,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      8
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      9,
+      10
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      12,
+      13
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      15,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "file": "ocr_noise_3.pdf",
+   "pages": 18,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 8,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      1,
+      3
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      5,
+      8
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      11,
+      12
+     ]
+    },
+    {
+     "confidence": 0.5,
+     "flagged": true,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      13,
+      14
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      16,
+      18
+     ]
+    }
+   ]
+  }
+ ],
+ "image_scans": [
+  {
+   "file": "image_scans_1.pdf",
+   "pages": 17,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      1,
+      4
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      5,
+      6
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      9,
+      12
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      15,
+      16
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      17,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "file": "image_scans_2.pdf",
+   "pages": 15,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      2,
+      3
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      4,
+      5
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      7,
+      10
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      12,
+      13
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      15,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "file": "image_scans_3.pdf",
+   "pages": 15,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      3,
+      4
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      7,
+      10
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      14,
+      15
+     ]
+    }
+   ]
+  }
+ ],
+ "rough_scans": [
+  {
+   "file": "rough_scans_1.pdf",
+   "pages": 17,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      2,
+      3
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      5,
+      8
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      10,
+      11
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      14,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "file": "rough_scans_2.pdf",
+   "pages": 18,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      4,
+      7
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      8,
+      9
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.78,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      11,
+      15
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      16,
+      16
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      17,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "file": "rough_scans_3.pdf",
+   "pages": 17,
+   "docs": 9,
+   "found": 9,
+   "boundaries_ok": 9,
+   "fully_right": 9,
+   "missed_starts": 0,
+   "false_starts": 0,
+   "outputs": [
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Form_4506-T",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Borrower_Letter",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.9,
+     "flagged": false,
+     "right": true,
+     "type": "Form_1040",
+     "pages": [
+      3,
+      4
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      5,
+      7
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "W-2",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.75,
+     "flagged": false,
+     "right": true,
+     "type": "Pay_Stub",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "flagged": false,
+     "right": true,
+     "type": "Bank_Statement",
+     "pages": [
+      11,
+      14
+     ]
+    },
+    {
+     "confidence": 0.8333,
+     "flagged": false,
+     "right": true,
+     "type": "Loan_Application",
+     "pages": [
+      15,
+      17
+     ]
+    }
+   ]
+  }
+ ],
+ "speckled_scans": [
+  {
+   "file": "speckled_scans_1.pdf",
+   "pages": 17,
+   "docs": 9,
+   "found": 17,
+   "boundaries_ok": 4,
+   "fully_right": 0,
+   "missed_starts": 0,
+   "false_starts": 8,
+   "outputs": [
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      16,
+      16
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      17,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "file": "speckled_scans_2.pdf",
+   "pages": 18,
+   "docs": 9,
+   "found": 18,
+   "boundaries_ok": 5,
+   "fully_right": 0,
+   "missed_starts": 0,
+   "false_starts": 9,
+   "outputs": [
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      16,
+      16
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      17,
+      17
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      18,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "file": "speckled_scans_3.pdf",
+   "pages": 17,
+   "docs": 9,
+   "found": 17,
+   "boundaries_ok": 5,
+   "fully_right": 0,
+   "missed_starts": 0,
+   "false_starts": 8,
+   "outputs": [
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      12,
+      12
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      13,
+      13
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      15,
+      15
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      16,
+      16
+     ]
+    },
+    {
+     "confidence": 0.4,
+     "flagged": true,
+     "right": false,
+     "type": "Unclassified",
+     "pages": [
+      17,
+      17
+     ]
+    }
+   ]
+  }
+ ]
+}

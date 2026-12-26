@@ -1,0 +1,762 @@
+{
+ "lender file": {
+  "docs": 5,
+  "found": 5,
+  "boundaries_ok": 5,
+  "fully_right": 5,
+  "missed_starts": 0,
+  "false_starts": 0,
+  "outputs": [
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     1,
+     2
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     3,
+     3
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     4,
+     5
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     6,
+     6
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_4506-T",
+    "pages": [
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ "returns in a row": {
+  "docs": 4,
+  "found": 4,
+  "boundaries_ok": 4,
+  "fully_right": 4,
+  "missed_starts": 0,
+  "false_starts": 0,
+  "outputs": [
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     1,
+     2
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     3,
+     4
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     5,
+     6
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_4506-T",
+    "pages": [
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ "W-2s in a row": {
+  "docs": 4,
+  "found": 4,
+  "boundaries_ok": 4,
+  "fully_right": 4,
+  "missed_starts": 0,
+  "false_starts": 0,
+  "outputs": [
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     1,
+     1
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     2,
+     2
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     3,
+     3
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_4506-T",
+    "pages": [
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ "W-2s with backs": {
+  "docs": 4,
+  "found": 4,
+  "boundaries_ok": 4,
+  "fully_right": 4,
+  "missed_starts": 0,
+  "false_starts": 0,
+  "outputs": [
+   {
+    "confidence": 0.5,
+    "flagged": true,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     1,
+     2
+    ]
+   },
+   {
+    "confidence": 0.5,
+    "flagged": true,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     3,
+     4
+    ]
+   },
+   {
+    "confidence": 0.5,
+    "flagged": true,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     5,
+     6
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ "oldest forms": {
+  "docs": 4,
+  "found": 4,
+  "boundaries_ok": 4,
+  "fully_right": 4,
+  "missed_starts": 0,
+  "false_starts": 0,
+  "outputs": [
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     1,
+     2
+    ]
+   },
+   {
+    "confidence": 0.4,
+    "flagged": true,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     3,
+     3
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     4,
+     5
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_4506-T",
+    "pages": [
+     6,
+     7
+    ]
+   }
+  ]
+ },
+ "lender file, office scan": {
+  "docs": 5,
+  "found": 5,
+  "boundaries_ok": 5,
+  "fully_right": 5,
+  "missed_starts": 0,
+  "false_starts": 0,
+  "outputs": [
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     1,
+     2
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     3,
+     3
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     4,
+     5
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     6,
+     6
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_4506-T",
+    "pages": [
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ "returns in a row, office scan": {
+  "docs": 4,
+  "found": 4,
+  "boundaries_ok": 4,
+  "fully_right": 4,
+  "missed_starts": 0,
+  "false_starts": 0,
+  "outputs": [
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     1,
+     2
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     3,
+     4
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     5,
+     6
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_4506-T",
+    "pages": [
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ "W-2s in a row, office scan": {
+  "docs": 4,
+  "found": 4,
+  "boundaries_ok": 4,
+  "fully_right": 4,
+  "missed_starts": 0,
+  "false_starts": 0,
+  "outputs": [
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     1,
+     1
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     2,
+     2
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     3,
+     3
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_4506-T",
+    "pages": [
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ "W-2s with backs, office scan": {
+  "docs": 4,
+  "found": 4,
+  "boundaries_ok": 4,
+  "fully_right": 4,
+  "missed_starts": 0,
+  "false_starts": 0,
+  "outputs": [
+   {
+    "confidence": 0.5,
+    "flagged": true,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     1,
+     2
+    ]
+   },
+   {
+    "confidence": 0.5,
+    "flagged": true,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     3,
+     4
+    ]
+   },
+   {
+    "confidence": 0.5,
+    "flagged": true,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     5,
+     6
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ "oldest forms, office scan": {
+  "docs": 4,
+  "found": 4,
+  "boundaries_ok": 4,
+  "fully_right": 4,
+  "missed_starts": 0,
+  "false_starts": 0,
+  "outputs": [
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     1,
+     2
+    ]
+   },
+   {
+    "confidence": 0.4,
+    "flagged": true,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     3,
+     3
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     4,
+     5
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_4506-T",
+    "pages": [
+     6,
+     7
+    ]
+   }
+  ]
+ },
+ "unused copies": {
+  "docs": 9,
+  "found": 9,
+  "boundaries_ok": 9,
+  "fully_right": 9,
+  "missed_starts": 0,
+  "false_starts": 0,
+  "outputs": [
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     1,
+     1
+    ]
+   },
+   {
+    "confidence": 0.4,
+    "flagged": true,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     2,
+     2
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     3,
+     4
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     5,
+     5
+    ]
+   },
+   {
+    "confidence": 0.5,
+    "flagged": true,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     6,
+     7
+    ]
+   },
+   {
+    "confidence": 0.625,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     8,
+     9
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_4506-T",
+    "pages": [
+     10,
+     11
+    ]
+   },
+   {
+    "confidence": 0.5,
+    "flagged": true,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     12,
+     13
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     14,
+     15
+    ]
+   }
+  ]
+ },
+ "unused copies, office scan": {
+  "docs": 9,
+  "found": 9,
+  "boundaries_ok": 9,
+  "fully_right": 9,
+  "missed_starts": 0,
+  "false_starts": 0,
+  "outputs": [
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     1,
+     1
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     2,
+     3
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     4,
+     4
+    ]
+   },
+   {
+    "confidence": 0.4,
+    "flagged": true,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     5,
+     5
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_4506-T",
+    "pages": [
+     6,
+     7
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     8,
+     9
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     10,
+     10
+    ]
+   },
+   {
+    "confidence": 0.5,
+    "flagged": true,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     11,
+     12
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_4506-T",
+    "pages": [
+     13,
+     14
+    ]
+   }
+  ]
+ },
+ "not counted: return with a schedule": {
+  "docs": 3,
+  "found": 3,
+  "boundaries_ok": 3,
+  "fully_right": 3,
+  "missed_starts": 0,
+  "false_starts": 0,
+  "outputs": [
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040",
+    "pages": [
+     1,
+     2
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "Form_1040_Schedule",
+    "pages": [
+     3,
+     4
+    ]
+   },
+   {
+    "confidence": 0.75,
+    "flagged": false,
+    "right": true,
+    "type": "W-2",
+    "pages": [
+     5,
+     5
+    ]
+   }
+  ]
+ }
+}

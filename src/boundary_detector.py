@@ -20,6 +20,8 @@ generalized to also close out:
   - mismatched / orphan LAST pages (logged, not silently dropped), so a
     reviewer can see exactly where the page-level model was unsure rather
     than the boundary getting silently merged into its neighbor.
+  - blank pages, which stay with the document before them (the blank back
+    of a sheet) and don't count towards its confidence.
 """
 from __future__ import annotations
 
@@ -36,6 +38,7 @@ class DocumentRange:
     page_count: int = field(init=False)
     closing_reason: str = "explicit_last_page"
     avg_confidence: float = 0.0
+    notes: list[str] = field(default_factory=list)  # reasons to review it
 
     def __post_init__(self):
         self.page_count = self.end_page - self.start_page + 1
@@ -58,11 +61,24 @@ def detect_boundaries(predictions: list[PagePrediction]) -> list[DocumentRange]:
                 end_page=end_page,
                 closing_reason=reason,
                 avg_confidence=sum(confs) / len(confs) if confs else 0.0,
+                notes=open_doc["notes"],
             )
         )
         open_doc = None
 
     for pred in predictions:
+        if pred.role == "BLANK":
+            if open_doc is None and ranges:
+                ranges[-1].end_page = pred.page_number
+                ranges[-1].page_count += 1
+            elif open_doc is None:  # nothing before it: keep it, for review
+                open_doc = {"doc_type": "Unclassified", "start_page": pred.page_number,
+                            "confidences": [], "notes": ["blank page at the start"]}
+            continue
+
+        if open_doc is not None and pred.role != "FIRST" and pred.note:
+            open_doc["notes"].append(pred.note)
+
         if pred.role == "FIRST":
             if open_doc is not None:
                 # Previous document never hit an explicit LAST page
@@ -73,6 +89,7 @@ def detect_boundaries(predictions: list[PagePrediction]) -> list[DocumentRange]:
                 "doc_type": pred.doc_type,
                 "start_page": pred.page_number,
                 "confidences": [pred.confidence],
+                "notes": [pred.note] if pred.note else [],
             }
 
         elif pred.role == "LAST":
@@ -98,6 +115,7 @@ def detect_boundaries(predictions: list[PagePrediction]) -> list[DocumentRange]:
                         end_page=pred.page_number,
                         closing_reason="orphan_last_page",
                         avg_confidence=pred.confidence,
+                        notes=[pred.note] if pred.note else [],
                     )
                 )
 
@@ -109,6 +127,7 @@ def detect_boundaries(predictions: list[PagePrediction]) -> list[DocumentRange]:
                     "doc_type": "Unclassified",
                     "start_page": pred.page_number,
                     "confidences": [pred.confidence],
+                    "notes": [pred.note] if pred.note else [],
                 }
             else:
                 open_doc["confidences"].append(pred.confidence)

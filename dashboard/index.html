@@ -287,7 +287,7 @@
       font-size: 9px; color: var(--text-muted);
       flex-shrink: 0;
     }
-    .tree-file-review { font-size: 9px; color: var(--amber); flex-shrink: 0; }
+    .tree-file-conf { font-size: 9px; flex-shrink: 0; }
 
     .sidebar-footer {
       padding: 10px 14px;
@@ -392,13 +392,6 @@
     }
     .thumb-placeholder .ph-icon { font-size: 28px; opacity: .5; }
 
-    .card-review {
-      position: absolute; top: 7px; right: 7px;
-      background: rgba(245,158,11,.9);
-      color: #000; font-size: 8px; font-weight: 800;
-      padding: 2px 5px; border-radius: 4px; letter-spacing: .5px;
-    }
-
     .card-title {
       font-size: 12px; font-weight: 600; line-height: 1.3;
       display: -webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
@@ -461,6 +454,22 @@
       transition: opacity .2s, transform .15s;
     }
     .empty-btn:hover { opacity:.9; transform:translateY(-1px); }
+    .empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .empty-btn.secondary { background: none; border: 1px solid var(--border-active); box-shadow: none; }
+    .sample-note { font-size: 12px; color: var(--text-secondary); text-align: center; max-width: 380px; line-height: 1.6; }
+    .sample-note a, .upload-modal a { color: #a78bfa; text-decoration: underline; }
+    .link-btn { font-size: 12px; color: #a78bfa; text-decoration: underline; }
+
+    /* Answer check, shown only for the sample */
+    #answer-check { border-bottom: 1px solid var(--border); padding: 12px 18px; font-size: 12px; color: var(--text-secondary); flex-shrink: 0; max-height: 45%; overflow-y: auto; }
+    #answer-check summary { cursor: pointer; line-height: 1.6; }
+    #answer-check summary b { color: var(--green); font-size: 13px; }
+    #answer-check.has-miss summary b { color: var(--amber); }
+    #answer-check table { width: 100%; margin-top: 10px; border-collapse: collapse; }
+    #answer-check th, #answer-check td { text-align: left; padding: 5px 8px 5px 0; border-top: 1px solid var(--border); }
+    #answer-check th { font-weight: 600; color: var(--text-primary); border-top: none; }
+    #answer-check .right { color: var(--green); }
+    #answer-check .wrong { color: var(--amber); }
 
     /* ================================================================
        DETAIL PANEL
@@ -689,6 +698,42 @@
     #toast.success { border-color:rgba(16,185,129,.35); }
 
     .hidden { display: none !important; }
+
+    /* ================================================================
+       NARROW WINDOWS
+       The three fixed columns need ~1100px. Below that the detail panel
+       moves under the document list and only appears once a document is
+       selected; below 700px the explorer becomes a short strip on top.
+    ================================================================ */
+    #main, #sidebar, #detail { min-width: 0; min-height: 0; }
+
+    @media (max-width: 1100px) {
+      #app {
+        grid-template-columns: 200px minmax(0, 1fr);
+        grid-template-rows: var(--header-h) minmax(0, 1fr) auto;
+        grid-template-areas:
+          "header  header"
+          "sidebar main"
+          "sidebar detail";
+      }
+      #detail { height: 45vh; border-left: none; border-top: 1px solid var(--border); }
+      #detail:has(#detail-content.hidden) { display: none; }
+    }
+
+    @media (max-width: 700px) {
+      #app {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: var(--header-h) auto minmax(0, 1fr) auto;
+        grid-template-areas: "header" "sidebar" "main" "detail";
+      }
+      #header { padding: 0 12px; gap: 10px; }
+      #upload-trigger { white-space: nowrap; flex-shrink: 0; }
+      .hdr-stats, .hdr-stats.visible, .hdr-divider { display: none; }
+      #sidebar { max-height: 22vh; border-right: none; border-bottom: 1px solid var(--border); }
+      #sidebar:has(~ #main #empty-state:not(.hidden)) { display: none; }
+      .sidebar-footer { display: none; }
+      #doc-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -734,7 +779,14 @@ Infrragment    </div>
       <div class="empty-icon">📄</div>
       <div class="empty-title">No documents yet</div>
       <div class="empty-sub">Upload a multi-document PDF and Infrragment will split and classify every document inside it.</div>
-      <button class="empty-btn" onclick="openUpload()">⬆ Upload your first PDF</button>
+      <div class="empty-actions">
+        <button class="empty-btn" onclick="trySample()">▶ Try a sample</button>
+        <button class="empty-btn secondary" onclick="openUpload()">⬆ Upload your own PDF</button>
+      </div>
+      <div class="sample-note">
+        The sample is a 13-page loan package with 8 documents merged into one PDF. All details are made up.
+        <a href="sample/sample_loan_package.pdf" target="_blank" rel="noopener">See it before it's split</a>
+      </div>
     </div>
 
     <div class="main-toolbar hidden" id="main-toolbar">
@@ -749,6 +801,14 @@ Infrragment    </div>
         <option value="type">Sort: Doc type</option>
       </select>
     </div>
+
+    <details id="answer-check" class="hidden">
+      <summary><b id="answer-score"></b> <span id="answer-text"></span></summary>
+      <table>
+        <thead><tr><th>Document in the sample</th><th>Correct pages</th><th>Result</th></tr></thead>
+        <tbody id="answer-rows"></tbody>
+      </table>
+    </details>
 
     <div id="grid-container" class="hidden">
       <div id="doc-grid"></div>
@@ -825,6 +885,7 @@ Infrragment    </div>
       <div class="dz-sub"  id="dz-sub">PDF files only</div>
     </div>
     <button class="upload-btn" id="do-upload-btn" onclick="doUpload()" disabled>⬆ Process Document</button>
+    <button class="link-btn" onclick="trySample()">No PDF handy? Try the sample</button>
     <button class="upload-cancel" onclick="closeUpload()">Cancel</button>
   </div>
 </div>
@@ -878,12 +939,13 @@ const CAT_ICONS = {
   'Insurance':'🛡','Correspondence':'✉️','Uncategorized':'📁','default':'📂',
 };
 const TYPE_COLORS = {
-  'Form_1040':'#818cf8','W-2':'#34d399','Bank_Statement':'#06b6d4',
+  'Form_1040':'#818cf8','Form_1040_Schedule':'#a5b4fc','W-2':'#34d399','Bank_Statement':'#06b6d4',
   'Pay_Stub':'#f59e0b','Loan_Application':'#a78bfa','Form_4506-T':'#f472b6',
   'Borrower_Letter':'#94a3b8','Unclassified':'#64748b','default':'#a5b4fc',
 };
 function typeColor(t){ return TYPE_COLORS[t]||TYPE_COLORS.default; }
 function catIcon(c){ return CAT_ICONS[c]||CAT_ICONS.default; }
+function confColor(pct){ return pct>=80?'var(--green)':pct>=60?'var(--amber)':'var(--red)'; }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 /* ──────────────────────────────────────────────
@@ -903,6 +965,7 @@ function onFileSelected(e){ if(e.target.files[0]) setPending(e.target.files[0]);
 function setPending(file){
   if(!file.name.toLowerCase().endsWith('.pdf')){ toast('Only PDF files accepted','error'); return; }
   S.pendingFile = file;
+  S.answers = null;
   document.getElementById('dz-text').textContent = '📄 ' + file.name;
   document.getElementById('dz-sub').textContent  = (file.size/1024/1024).toFixed(2) + ' MB — ready';
   document.getElementById('do-upload-btn').disabled = false;
@@ -914,6 +977,39 @@ function onDrop(e){
   e.preventDefault();
   document.getElementById('drop-zone').classList.remove('drag-over');
   if(e.dataTransfer.files[0]) setPending(e.dataTransfer.files[0]);
+}
+
+// Runs the sample through the same upload as any other PDF. The answer key stays
+// in the page and is only compared with the result afterwards.
+async function trySample(){
+  closeUpload();
+  try {
+    const [pdf, key] = await Promise.all([fetch('sample/sample_loan_package.pdf'), fetch('sample/answers.json')]);
+    if(!pdf.ok || !key.ok) throw new Error('The sample could not be loaded');
+    const answers = await key.json();
+    setPending(new File([await pdf.blob()], 'sample_loan_package.pdf', { type:'application/pdf' }));
+    S.answers = answers;
+  } catch(err){ toast('❌ '+err.message,'error'); return; }
+  doUpload();
+}
+
+function pageRange(a,b){ return a===b ? 'Page '+a : 'Pages '+a+'–'+b; }
+
+function showAnswerCheck(){
+  const box = document.getElementById('answer-check');
+  box.classList.toggle('hidden', !S.answers);
+  if(!S.answers) return;
+  let right = 0;
+  document.getElementById('answer-rows').innerHTML = S.answers.map(a => {
+    const pages = S.allDocs.find(d => d.start_page===a.start_page && d.end_page===a.end_page);
+    const ok = pages && pages.doc_type===a.type;
+    if(ok) right++;
+    const result = ok ? '✓ Correct' : pages ? '✗ Right pages, wrong type' : '✗ Split in the wrong place';
+    return `<tr><td>${esc(a.name)}</td><td>${pageRange(a.start_page,a.end_page)}</td><td class="${ok?'right':'wrong'}">${result}</td></tr>`;
+  }).join('');
+  box.classList.toggle('has-miss', right < S.answers.length);
+  document.getElementById('answer-score').textContent = `${right} of ${S.answers.length} documents correct.`;
+  document.getElementById('answer-text').textContent = 'Compared with the answer key. Click to see each one.';
 }
 
 const PROC_STEPS = ['ps-extract','ps-classify','ps-split','ps-tables','ps-gpt'];
@@ -979,6 +1075,7 @@ function loadManifest(mf){
 
   buildSidebarTree();
   applyFilter();
+  showAnswerCheck();
 
   // Show main areas
   document.getElementById('empty-state').classList.add('hidden');
@@ -1086,11 +1183,12 @@ function makeFileLeaf(doc){
   leaf.id = 'leaf-' + doc.file.replace(/[^a-z0-9]/gi,'_');
 
   const color = typeColor(doc.doc_type);
+  const confPct = Math.round((doc.avg_confidence||0)*100);
   leaf.innerHTML = `
     <span class="tree-file-icon" style="color:${color}">▪</span>
     <span class="tree-file-name" title="${esc(doc.friendly_name||doc.doc_type)}">${esc(doc.friendly_name||doc.doc_type)}</span>
     <span class="tree-file-pages">p${doc.start_page}${doc.page_count>1?'–'+doc.end_page:''}</span>
-    ${doc.needs_review ? '<span class="tree-file-review">⚠</span>' : ''}
+    <span class="tree-file-conf" style="color:${confColor(confPct)}">${confPct}%</span>
   `;
 
   leaf.onclick = (e) => {
@@ -1232,7 +1330,7 @@ function makeCard(doc, idx){
 
   const color   = typeColor(doc.doc_type);
   const confPct = Math.round((doc.avg_confidence||0)*100);
-  const confClr = confPct>=80?'var(--green)':confPct>=60?'var(--amber)':'var(--red)';
+  const confClr = confColor(confPct);
   const thumbUrl = S.sessionId
     ? '/api/output/'+S.sessionId+'/thumbnail/'+encodeURIComponent(doc.file)
     : null;
@@ -1243,7 +1341,6 @@ function makeCard(doc, idx){
         ? `<img src="${thumbUrl}" alt="thumbnail"
                onerror="this.parentElement.innerHTML='<div class=\\'thumb-placeholder\\'><div class=\\'ph-icon\\'>📄</div><div>${esc(doc.doc_type)}</div></div>'" />`
         : `<div class="thumb-placeholder"><div class="ph-icon">📄</div><div>${esc(doc.doc_type)}</div></div>`}
-      ${doc.needs_review?'<div class="card-review">⚠ REVIEW</div>':''}
     </div>
     <div class="card-title">${esc(doc.friendly_name||doc.doc_type)}</div>
     <span class="card-badge" style="background:${color}1a;color:${color}">${esc(doc.doc_type)}</span>
@@ -1438,7 +1535,7 @@ function renderMeta(doc){
       <div class="mg-title">Quality</div>
       ${mr('Confidence',confPct+'%',cc)}
       ${mr('Closing Reason',doc.closing_reason||'—')}
-      ${mr('Needs Review',doc.needs_review?'⚠ Yes':'✓ No',doc.needs_review?'w':'g')}
+      ${(doc.review_reasons||[]).length?mr('Doubts',esc(doc.review_reasons.join('; ')),'w'):''}
     </div>
     <div class="mg">
       <div class="mg-title">Files</div>

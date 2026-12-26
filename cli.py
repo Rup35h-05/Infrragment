@@ -42,7 +42,8 @@ def cmd_evaluate(args):
     predicted_roles = None
     if args.source_pdf:
         pages = extract_pages(args.source_pdf)
-        preds = HeuristicClassifier().classify([p.text for p in pages])
+        preds = HeuristicClassifier().classify(
+            [p.text for p in pages], frozenset(p.page_number for p in pages if p.is_blank))
         predicted_roles = [p.role for p in preds]
 
     report = evaluate(manifest, ground_truth, predicted_roles)
@@ -57,12 +58,13 @@ def cmd_full_demo(args):
     manifest = run_pipeline(pdf_path, args.out, classifier=classifier)
     print(f"[2/3] Split into {manifest['documents_found']} documents -> {args.out}/")
     for d in manifest["documents"]:
-        flag = "  <- needs review" if d["needs_review"] else ""
+        flag = f"  <- needs review: {'; '.join(d['review_reasons'])}" if d["needs_review"] else ""
         print(f"    {d['file']:<40} pages {d['start_page']:>3}-{d['end_page']:<3} conf={d['avg_confidence']}{flag}")
     print()
 
     pages = extract_pages(pdf_path)
-    preds = classifier.classify([p.text for p in pages])
+    preds = classifier.classify(
+        [p.text for p in pages], frozenset(p.page_number for p in pages if p.is_blank))
     with open(gt_path) as f:
         ground_truth = json.load(f)
     report = evaluate(manifest, ground_truth, [p.role for p in preds])
