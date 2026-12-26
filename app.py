@@ -65,6 +65,7 @@ if MAX_MB:
 # One PDF at a time, so that several uploads together can't run out of memory.
 _processing = threading.Lock()
 MAX_WAIT_SECONDS = 60
+_drawing = threading.Lock()
 
 
 # ---------------------------------------------------------------------------
@@ -145,7 +146,7 @@ def _generate_thumbnail(pdf_path: Path, thumb_path: Path) -> bool:
     """Render page 1 of *pdf_path* to a PNG at *thumb_path*. Returns True on success."""
     try:
         from pdf2image import convert_from_path
-        images = convert_from_path(str(pdf_path), size=1320, first_page=1, last_page=1)
+        images = convert_from_path(str(pdf_path), size=800, first_page=1, last_page=1)
         if images:
             images[0].save(str(thumb_path), "PNG")
             return True
@@ -225,13 +226,6 @@ def upload():
         with open(session_dir / "manifest.json", "w") as mf:
             json.dump(manifest, mf, indent=2)
 
-        # Pre-generate thumbnails for all split docs (best-effort, non-blocking)
-        for entry in manifest.get("documents", []):
-            pdf_file = session_dir / entry["file"]
-            thumb_file = session_dir / (entry["file"].replace(".pdf", "_thumb.png"))
-            if pdf_file.exists() and not thumb_file.exists():
-                _generate_thumbnail(pdf_file, thumb_file)
-
         return jsonify(manifest)
 
     except HTTPException:
@@ -274,8 +268,11 @@ def thumbnail(sid: str, filename: str):
     pdf_path = _require_document(sid, filename)
     thumb_path = pdf_path.with_name(filename.replace(".pdf", "_thumb.png"))
 
-    if not thumb_path.exists():
-        _generate_thumbnail(pdf_path, thumb_path)
+    # Made when the page asks for them, so results don't wait for pictures, and
+    # one at a time, so a page full of cards can't overload a small server.
+    with _drawing:
+        if not thumb_path.exists():
+            _generate_thumbnail(pdf_path, thumb_path)
 
     if not thumb_path.exists():
         abort(404, description="Thumbnail could not be generated.")
