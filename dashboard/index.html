@@ -458,6 +458,7 @@
     .empty-btn.secondary { background: none; border: 1px solid var(--border-active); box-shadow: none; }
     .sample-note { font-size: 12px; color: var(--text-secondary); text-align: center; max-width: 380px; line-height: 1.6; }
     .sample-note a, .upload-modal a { color: #a78bfa; text-decoration: underline; }
+    .upload-notice:empty { display: none; }
     .link-btn { font-size: 12px; color: #a78bfa; text-decoration: underline; }
 
     /* Answer check, shown only for the sample */
@@ -795,6 +796,7 @@ Infrragment    </div>
         The sample is a 13-page loan package with 8 documents merged into one PDF. All details are made up.
         <a href="sample/sample_loan_package.pdf" target="_blank" rel="noopener">See it before it's split</a>
       </div>
+      <div class="sample-note upload-notice"></div>
     </div>
 
     <div class="main-toolbar hidden" id="main-toolbar">
@@ -897,6 +899,7 @@ Infrragment    </div>
       <div class="dz-text" id="dz-text">Click or drag & drop your PDF here</div>
       <div class="dz-sub"  id="dz-sub">PDF files only</div>
     </div>
+    <div class="sample-note upload-notice"></div>
     <button class="upload-btn" id="do-upload-btn" onclick="doUpload()" disabled>⬆ Process Document</button>
     <button class="link-btn" onclick="trySample()">No PDF handy? Try the sample</button>
     <button class="upload-cancel" onclick="closeUpload()">Cancel</button>
@@ -959,11 +962,23 @@ const TYPE_COLORS = {
 function typeColor(t){ return TYPE_COLORS[t]||TYPE_COLORS.default; }
 function catIcon(c){ return CAT_ICONS[c]||CAT_ICONS.default; }
 function confColor(pct){ return pct>=80?'var(--green)':pct>=60?'var(--amber)':'var(--red)'; }
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 /* ──────────────────────────────────────────────
    UPLOAD
 ────────────────────────────────────────────── */
+// What this server does with uploads, shown before anyone picks a file.
+const CONFIG = {};
+fetch('/api/config').then(r=>r.json()).then(c=>{
+  Object.assign(CONFIG, c);
+  const notes = [];
+  if(c.ai_titles) notes.push('To name your documents, short text excerpts are sent to Google Gemini. Please don\'t upload anything private.');
+  if(c.delete_after_minutes) notes.push(`Files are deleted after ${c.delete_after_minutes} minutes.`);
+  const limits = [c.max_mb && c.max_mb+' MB', c.max_pages && c.max_pages+' pages'].filter(Boolean);
+  if(limits.length) notes.push('Limit: '+limits.join(', ')+'.');
+  document.querySelectorAll('.upload-notice').forEach(el=>{ el.textContent = notes.join(' '); });
+}).catch(()=>{});
+
 function openUpload(){
   document.getElementById('upload-overlay').classList.add('visible');
   document.getElementById('dz-text').textContent = 'Click or drag & drop your PDF here';
@@ -977,6 +992,7 @@ function onFileSelected(e){ if(e.target.files[0]) setPending(e.target.files[0]);
 
 function setPending(file){
   if(!file.name.toLowerCase().endsWith('.pdf')){ toast('Only PDF files accepted','error'); return; }
+  if(CONFIG.max_mb && file.size > CONFIG.max_mb*1024*1024){ toast(`This PDF is too large. The limit is ${CONFIG.max_mb} MB.`,'error'); return; }
   S.pendingFile = file;
   S.answers = null;
   document.getElementById('dz-text').textContent = '📄 ' + file.name;
@@ -1069,6 +1085,7 @@ function doneStep(id){ const el=document.getElementById(id); if(el){ el.classLis
 ────────────────────────────────────────────── */
 function loadManifest(mf){
   S.sessionId  = mf.session_id;
+  S.deletedAt  = CONFIG.delete_after_minutes ? Date.now() + CONFIG.delete_after_minutes*60000 : Infinity;
   S.allDocs    = mf.documents || [];
   S.activeCategory = 'all';
   S.currentPage    = 1;
@@ -1455,6 +1472,7 @@ function pageWindow(cur,total){
 function selectDocByFile(filename){
   const doc = S.allDocs.find(d=>d.file===filename);
   if(!doc) return;
+  if(Date.now() > S.deletedAt){ toast('These files have been deleted. Upload the PDF again to see them.','error'); return; }
   S.selectedDoc = doc;
 
   document.getElementById('detail-empty').classList.add('hidden');

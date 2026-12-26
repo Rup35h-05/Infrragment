@@ -1,0 +1,10 @@
+# Lets Render set the site up from this repository (New > Blueprint).
+services:
+  - type: web
+    name: infrragment
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false  # Render asks for it; never write it here
