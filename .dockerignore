@@ -1,0 +1,9 @@
+.env
+.git
+.venv
+venv
+output
+__pycache__
+benchmark
+tests
+sample_output

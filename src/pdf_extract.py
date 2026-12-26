@@ -34,6 +34,9 @@ MIN_TEXT_CHARS = 20
 MAX_BLANK_INK = 0.0002
 MAX_STAMPED_BLANK_INK = 0.0012
 
+# About twice a letter page at 200 dpi.
+MAX_PAGE_PIXELS = 8_000_000
+
 
 @dataclass
 class PageText:
@@ -43,12 +46,18 @@ class PageText:
     is_blank: bool = False
 
 
+def _resolution(page, wanted: int) -> int:
+    """`wanted` dpi, or less for a huge page, so that one page can't use up all memory."""
+    square_inches = float(page.width) * float(page.height) / 72**2
+    return max(1, min(wanted, int((MAX_PAGE_PIXELS / square_inches) ** 0.5)))
+
+
 def _ocr_page(page) -> str:
     """OCR a single pdfplumber page. Returns '' if OCR is unavailable."""
     try:
         import pytesseract
 
-        image = page.to_image(resolution=200).original
+        image = page.to_image(resolution=_resolution(page, 200)).original
         return pytesseract.image_to_string(image)
     except Exception as exc:  # pragma: no cover - environment dependent
         logger.warning("OCR fallback failed on page %s: %s", page.page_number, exc)
@@ -58,7 +67,7 @@ def _ocr_page(page) -> str:
 def _looks_blank(page, max_ink: float) -> bool:
     """True if the rendered page has next to nothing on it."""
     try:
-        image = page.to_image(resolution=72).original.convert("L")
+        image = page.to_image(resolution=_resolution(page, 72)).original.convert("L")
         # Blur away scanner grain; pen and print strokes survive it.
         image = np.asarray(image.filter(ImageFilter.GaussianBlur(1.5)), dtype=float)
     except Exception as exc:  # pragma: no cover - environment dependent
@@ -94,4 +103,5 @@ def extract_pages(pdf_path: str, use_ocr_fallback: bool = True) -> list[PageText
             is_blank = sum(c.isalnum() for c in words) < 3 and _looks_blank(
                 page, MAX_STAMPED_BLANK_INK if stamped else MAX_BLANK_INK)
             pages.append(PageText(page_number=i, text=text, source=source, is_blank=is_blank))
+            page.close()  # frees what pdfplumber keeps about the page
     return pages
