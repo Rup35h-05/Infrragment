@@ -127,6 +127,7 @@ you trust.
 | Endpoint | What it does |
 |---|---|
 | `GET  /api/health` | liveness check |
+| `GET  /api/config` | upload limits and what happens to files |
 | `POST /api/upload` | run the pipeline on an uploaded PDF, return the manifest |
 | `GET  /api/output/<sid>/manifest.json` | fetch a previous run's manifest |
 | `GET  /api/output/<sid>/preview/<filename>` | stream a split-out PDF inline |
@@ -134,12 +135,33 @@ you trust.
 | `GET  /api/output/<sid>/table/<filename>` | a document's extracted table, as JSON |
 | `GET  /` | the dashboard UI |
 
-If `GEMINI_API_KEY` is set in `.env` (or your shell), an optional enrichment
-step calls Google's Gemini once per upload to assign each detected document a
-human-friendly name and a logical folder category for the dashboard view.
-This sends information about the uploaded documents to Google, so leave the
-key unset for anything confidential. With no key set, the dashboard shows the
-raw detected type names and everything else works the same.
+If `GEMINI_API_KEY` is set in `.env` (or your shell), Google's Gemini gives each
+document a readable title and a folder. This sends a short text excerpt of every
+document to Google, and the page tells visitors so. Packages already seen are not
+sent again until the server restarts. Without a key, or if the call fails, documents
+are named after their type and everything else works the same.
+
+Never put the key in `.env.example` or any other file that goes to GitHub.
+
+## Putting it online
+
+The `Dockerfile` runs the app with gunicorn and installs `poppler` and `tesseract`.
+On [Render](https://render.com), choose **New > Blueprint**, pick this repository,
+and enter your Gemini key when asked. It is stored with Render, not in the code.
+
+The Dockerfile also sets these rules for a public site. They are off when you run the
+app on your own computer:
+
+| Setting | In the Dockerfile | Effect |
+|---|---|---|
+| `INFRRAGMENT_DELETE_AFTER_MINUTES` | 30 | delete each upload and its results after this long |
+| `INFRRAGMENT_MAX_MB` | 20 | largest PDF accepted |
+| `INFRRAGMENT_MAX_PAGES` | 100 | most pages accepted |
+| `INFRRAGMENT_GEMINI_DAILY_LIMIT` | 100 | Gemini calls per day; after that, type names are used |
+
+The daily count is kept in memory, so it starts again if the server restarts. Set a
+quota or budget on the key itself as well. PDFs are processed one at a time. In a local
+test the app peaked at about 415 MB of memory with these limits.
 
 
 ## How boundary detection actually works
@@ -167,6 +189,7 @@ the full reasoning):
 cli.py                  entry point (demo / split / evaluate / full-demo)
 app.py                  Flask REST API + dashboard server
 requirements.txt
+Dockerfile, render.yaml  for putting it online
 dashboard/              static web dashboard (served by app.py)
 src/
   pdf_extract.py         per-page text extraction + OCR fallback
